@@ -54,11 +54,11 @@ wand 一次只对齐一个 Chrome 稳定版，即 Target Chrome：协议层为�
 <!-- prettier-ignore-start -->
 | Managed browser | Linux x64 | Linux arm64 | macOS x64 | macOS arm64 | Windows x86 | Windows x64 |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| Chrome 155.0.8059.84（[Chrome for Testing](https://googlechromelabs.github.io/chrome-for-testing/)） | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| chrome-headless-shell 155.0.8059.84 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Chromium 1697040（[主干构建](https://commondatastorage.googleapis.com/chromium-browser-snapshots/index.html)） | ✅ | ❌ | ✅ | ✅ | ✅ | ✅ |
+| Chrome 159.0.8154.59（[Chrome for Testing](https://googlechromelabs.github.io/chrome-for-testing/)） | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| chrome-headless-shell 159.0.8154.59 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Chromium 1738687（[主干构建](https://commondatastorage.googleapis.com/chromium-browser-snapshots/index.html)） | ✅ | ❌ | ✅ | ✅ | ✅ | ✅ |
 
-协议：[devtools-protocol r1696802](https://github.com/ChromeDevTools/devtools-protocol/tree/v0.0.1696802)。支持窗口：Chrome 152 至 155，即 Target Chrome 及其之前的三个稳定里程碑。
+协议：[devtools-protocol r1734725](https://github.com/ChromeDevTools/devtools-protocol/tree/v0.0.1734725)。支持窗口：Chrome 156 至 159，即 Target Chrome 及其之前的三个稳定里程碑。
 <!-- prettier-ignore-end -->
 
 <!-- pins:end -->
