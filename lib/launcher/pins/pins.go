@@ -5,21 +5,21 @@ package pins
 // ChromeVersion is the Target Chrome: the Chrome for Testing Stable version
 // the protocol layer is generated for and the launcher's default Managed
 // browser is pinned to.
-const ChromeVersion = "155.0.8059.84"
+const ChromeVersion = "159.0.8154.107"
 
 // ChromePosition is the Chromium main branch position the Target Chrome
 // branched from, as Chrome for Testing reports it.
-const ChromePosition = 1697595
+const ChromePosition = 1739869
 
 // ProtocolRoll is the Protocol roll: the devtools-protocol revision the
 // protocol layer is generated from, tag v0.0.<ProtocolRoll> of
 // ChromeDevTools/devtools-protocol, the largest roll not above ChromePosition.
-const ProtocolRoll = 1696802
+const ProtocolRoll = 1734725
 
 // ChromiumPosition is the Companion Chromium: the newest Chromium trunk build
 // at or below ChromePosition whose archive exists for every prefix in
 // ChromiumSHA256.
-const ChromiumPosition = 1697040
+const ChromiumPosition = 1738687
 
 // ChromeSHA256 is the SHA-256, as lower-case hex, of each Chrome for Testing
 // archive of the Target Chrome, keyed by binary and then by Chrome for Testing
@@ -28,29 +28,29 @@ const ChromiumPosition = 1697040
 // version.
 var ChromeSHA256 = map[string]map[string]string{
 	"chrome": {
-		"linux-arm64": "1692a407908867de88eb1f1b2a93ca47c348d8fb2e3c04752d966e0f2e0344b4",
-		"linux64":     "cf0f049892dea22e6a6db26d47ed0d7776b7158edcbec4634086633df8bafcbc",
-		"mac-arm64":   "13b9e98ce56f5ce18e100a009f455c9285f399e7c9dc8a76fdf2f3a9755bb5f2",
-		"mac-x64":     "d805a173118daa5f6f5cf464500789e1e00022a9a6aed8abfec821ab828fa862",
-		"win32":       "80cd73d2523691d6b7bcb9fc399f97a8499b64def13f37eec502777b83a9f805",
-		"win64":       "507f2a031441d10c62b5e3d4e863f09ac1198a571c1419976cbd8387f639afde",
+		"linux-arm64": "622b5569caf0799a88ce7bea5c962c885f2bf61f9519d2e51dae33c9a9f5b2d4",
+		"linux64":     "76051ef38b0273029d6593f9a6667e626dc7b7ae1651d036c62986782777bc6c",
+		"mac-arm64":   "fc62ec5f509e67da3e354f9ca1b65621965120fb7aa4dfa7e40521586b18351a",
+		"mac-x64":     "922ce038d97d8280ec79fe32cd64c96177673ec1633350345d68a2cc733a9ebf",
+		"win32":       "0752bcda494b115701c7a3116c07cb2adf3098e411f5a1273c03ca2741ea92b8",
+		"win64":       "7eac7362d6c9208bcc0add657aa0ea3db41d04f053c8315fed47e0fd36503b99",
 	},
 	"chrome-headless-shell": {
-		"linux-arm64": "0c83c2520b513835c712590781adbdbcab4c14ca04d4809be5055ff2c8937a51",
-		"linux64":     "a5d71b91aa996fef00517cd212b2dfb816b43055edefbe727e6fd562d4ae1f9c",
-		"mac-arm64":   "7f111980bcb41e908d0fa3e969a625e7777ff683c1fc43fd7759d05ec3ffe52b",
-		"mac-x64":     "3c5bf34eb8daa874e8b50edf900eab618b74c1b9596e596340278eeba4ff1ae1",
-		"win32":       "5d37ece0cc400bbe328f30b4a7b5aa3b26157290cf0b1df3850575317b75d14e",
-		"win64":       "5ca590a4968864e219ea25ccd134597ef8898a733a4698c07fc3e8b2c480fef4",
+		"linux-arm64": "d7ed30fd4414c0d0dbd05f2b250f741a3cf78905e1785ad7bfac1b1b59c689a7",
+		"linux64":     "1d9dc38e80e56bf5e2924cb884b0a28323657c10def0a600649c95b48a245fad",
+		"mac-arm64":   "9a9c2cff56c9ffc05461394b616f8783e4fa78fafc8b25a719f73230589dcc89",
+		"mac-x64":     "f5e2e42b5e6fcf59c18423fbfee617595a105833b563230ba89490f9029c72f4",
+		"win32":       "6f71610c696be6049b85397175de30ad5850a8f361d79db86a3b6366133913b9",
+		"win64":       "e0bdeaf6b4a999e5b88e5ca095a3a9f1d936d67def0af2175559b8b3144b0604",
 	},
 }
 
 // ChromiumSHA256 is the SHA-256, as lower-case hex, of the Companion Chromium
 // archive under each prefix of the Chromium trunk build bucket.
 var ChromiumSHA256 = map[string]string{
-	"Linux_x64": "5c3d4a58990db2c7d783e3e53de88cee55755c2c29abe9c7deb85c8ddd1d47c6",
-	"Mac":       "a7e4a331bc96183b973ae4cfbf5e8e928db258afdc69afcc3626e3fe9ae08389",
-	"Mac_Arm":   "526829400bac0e4542a9349cab247c44b07840242d5037df2f3f4e3c0f1a0545",
-	"Win":       "a17f1c9cd6fca433ea5a9e9402223029c7151db5373d906e7a6744f4ba1905ce",
-	"Win_x64":   "58746494be0d53e7494cd16ade820de1cd1e8b3864f436ad347b0aec7aae5aac",
+	"Linux_x64": "d4fbd39973b3878d788d46260c781b2c0409ed5e7c81068aba1d8acac374bf98",
+	"Mac":       "6e83ed4542e3bbff2fe697e4ac4d250c47a5b9b7722fcc7d1ad9cc3dd757a3e9",
+	"Mac_Arm":   "d8c8c8b6ee17c845f1fdb33923c0a5f449cc6c892f6322ffdf99f41797665413",
+	"Win":       "5495c39eab375c4e122814836ca681766abb53602edacb9bfd5de3ba3389af60",
+	"Win_x64":   "c0b4d70794f8fa6ddb9d15322494eaeb61ecee128ff24eb5e4e4f137158fc29b",
 }

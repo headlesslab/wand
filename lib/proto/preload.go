@@ -381,6 +381,9 @@ const (
 
 	// PreloadPrerenderFinalStatusCrossDocumentRestart enum const.
 	PreloadPrerenderFinalStatusCrossDocumentRestart PreloadPrerenderFinalStatus = "CrossDocumentRestart"
+
+	// PreloadPrerenderFinalStatusPrefetchFailedCrossOriginSubframe enum const.
+	PreloadPrerenderFinalStatusPrefetchFailedCrossOriginSubframe PreloadPrerenderFinalStatus = "PrefetchFailedCrossOriginSubframe"
 )
 
 // PreloadPreloadingStatus Preloading status values, see also PreloadingTriggeringOutcome. This
@@ -642,6 +645,11 @@ type PreloadPrerenderStatusUpdated struct {
 
 	// Status ...
 	Status PreloadPreloadingStatus `json:"status"`
+
+	// EffectiveAction (optional) The action currently performed by this attempt. This differs from
+	// `key.action` after a prerender-until-script attempt is upgraded in place
+	// to a full prerender.
+	EffectiveAction PreloadSpeculationAction `json:"effectiveAction,omitempty"`
 
 	// PrerenderStatus (optional) ...
 	PrerenderStatus PreloadPrerenderFinalStatus `json:"prerenderStatus,omitempty"`
