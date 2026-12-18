@@ -23,6 +23,9 @@ type WebMCPAnnotation struct {
 	// Consequential (optional) A hint indicating that executing the tool will result in consequential actions, ex: booking a flight, transferring money.
 	Consequential bool `json:"consequential,omitempty"`
 
+	// Debugging (optional) If true, indicates that the tool is intended for debugging and developer tooling rather than end-user interactions.
+	Debugging bool `json:"debugging,omitempty"`
+
 	// Autosubmit (optional) If the declarative tool was declared with the autosubmit attribute.
 	Autosubmit bool `json:"autosubmit,omitempty"`
 }
@@ -41,8 +44,16 @@ const (
 	WebMCPInvocationStatusError WebMCPInvocationStatus = "Error"
 )
 
+// WebMCPToolID Unique identifier of a registered tool. A new identifier is created every time a tool is registered, so a tool that
+// is unregistered and then registered again under the same name gets a different identifier. Clients should treat it
+// as an opaque string.
+type WebMCPToolID string
+
 // WebMCPTool Definition of a tool that can be invoked.
 type WebMCPTool struct {
+	// ToolID Tool identifier.
+	ToolID WebMCPToolID `json:"toolId"`
+
 	// Name Tool name.
 	Name string `json:"name"`
 
@@ -51,6 +62,9 @@ type WebMCPTool struct {
 
 	// InputSchema (optional) Schema for the tool's input parameters.
 	InputSchema map[string]lazyjson.JSON `json:"inputSchema,omitempty"`
+
+	// OutputSchema (optional) Schema for the tool's output structure.
+	OutputSchema map[string]lazyjson.JSON `json:"outputSchema,omitempty"`
 
 	// Annotations (optional) Optional annotations for the tool.
 	Annotations *WebMCPAnnotation `json:"annotations,omitempty"`
@@ -67,6 +81,9 @@ type WebMCPTool struct {
 
 // WebMCPRemovedTool Definition of a tool that was removed.
 type WebMCPRemovedTool struct {
+	// ToolID Identifier of the removed tool.
+	ToolID WebMCPToolID `json:"toolId"`
+
 	// Name Tool name.
 	Name string `json:"name"`
 
@@ -162,9 +179,6 @@ func (evt WebMCPToolsRemoved) ProtoEvent() string {
 
 // WebMCPToolInvoked Event fired when a tool invocation starts.
 type WebMCPToolInvoked struct {
-	// ToolName Name of the tool to invoke.
-	ToolName string `json:"toolName"`
-
 	// FrameID Frame id.
 	FrameID PageFrameID `json:"frameId"`
 
@@ -173,6 +187,14 @@ type WebMCPToolInvoked struct {
 
 	// Input The input parameters used for the invocation.
 	Input string `json:"input"`
+
+	// ToolName (optional) Name of the tool to invoke. Missing if the tool was invoked by its identifier, but could not be found (e.g.,
+	// it was already unregistered), so its name could not be recovered.
+	ToolName string `json:"toolName,omitempty"`
+
+	// ToolID (optional) Identifier of the tool to invoke. Missing if the tool was invoked by name, but could not be found, so its
+	// identifier could not be recovered.
+	ToolID WebMCPToolID `json:"toolId,omitempty"`
 }
 
 // ProtoEvent name.
